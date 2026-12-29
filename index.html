@@ -262,8 +262,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- 1. UNIVERSAL SEARCH BAR HERO ---------- */
 .hero-card {
   position: relative;
+  max-width: 844px;
+  margin: 0 auto;
   border-radius: 26px;
-  padding: clamp(22px, 4vw, 36px) clamp(16px, 3.6vw, 32px);
+  padding: clamp(22px, 4vw, 34px) clamp(16px, 3.6vw, 32px);
   background:
     radial-gradient(circle at 8% 12%, rgba(0, 210, 255, 0.24), transparent 44%),
     radial-gradient(circle at 92% 18%, rgba(147, 51, 234, 0.3), transparent 46%),
@@ -611,42 +613,92 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .res-item .ri-badge { padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; background: rgba(255, 255, 255, 0.16); }
 .dl-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 
-/* ---------- 2. COMPACT EIGHT DOWNLOADER LINKS (Simple text-based layout) ---------- */
+/* ---------- 2. COMPACT EIGHT DOWNLOADER TOOLS (Left-Aligned Horizontal with Icons) ---------- */
 .quick-links-section {
-  margin-top: 22px;
-  text-align: center;
+  max-width: 844px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+
+.quick-links-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+
+.quick-links-head span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .quick-links-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 10px;
-  max-width: 900px;
-  margin: 0 auto;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
 }
 
 .dl-text-link {
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 10px;
   border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-2);
+  font-weight: 700;
+  color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
-  transition: color 0.14s, border-color 0.14s, background-color 0.14s;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s var(--ease), color 0.16s, border-color 0.16s, background-color 0.16s, box-shadow 0.16s;
   white-space: nowrap;
-}
-.dl-text-link:hover,
-.dl-text-link.active {
-  color: var(--primary-2);
-  border-color: var(--primary-2);
-  background: var(--primary-soft);
+  flex-shrink: 0;
 }
 
-/* ---------- 3. SUPPORTED APPS (Clean Icon Row, Zero Descriptions) ---------- */
+.dl-text-link .tool-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.8rem;
+  background: var(--surface-2);
+  color: var(--ico-c, var(--primary-2));
+  flex-shrink: 0;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.dl-text-link:hover {
+  border-color: var(--primary-2);
+  transform: translateY(-1px);
+}
+
+.dl-text-link.active,
+.dl-text-link.active:hover {
+  background: var(--chart-grad) !important;
+  border-color: rgba(186, 230, 253, 0.82) !important;
+  color: #ffffff !important;
+  box-shadow: var(--chart-glow), var(--chart-rim) !important;
+}
+
+.dl-text-link.active .tool-ico {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ---------- 3. SUPPORTED APPS (4 Modern Icon Badges) ---------- */
 .supported-apps-section {
-  margin-top: 28px;
+  max-width: 844px;
+  margin: 26px auto 0;
   text-align: center;
 }
 
@@ -658,36 +710,45 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .supported-apps-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .app-icon-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
-  border-radius: 999px;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 18px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.86rem;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text);
-  transition: border-color 0.14s, transform 0.14s;
+  transition: border-color 0.14s, transform 0.14s, box-shadow 0.14s;
+  min-width: 0;
 }
 .app-icon-item:hover {
   border-color: var(--primary-2);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
-.app-icon-item i { font-size: 1.08rem; }
-.ico-yt { color: #ef4444; }
-.ico-ig { color: #ec4899; }
-.ico-fb { color: #3b82f6; }
-.ico-pi { color: #e11d48; }
-.ico-tw { color: #38bdf8; }
+.app-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  color: #fff;
+}
+.ico-yt-bg { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.ico-ig-bg { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+.ico-fb-bg { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.ico-pi-bg { background: linear-gradient(135deg, #e11d48, #be123c); }
 
 /* ---------- 4, 5 & 6. EXACT ORIGINAL ALL TOOLS FOOTER ---------- */
 .app-footer {
@@ -861,8 +922,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 720px) {
   .top-nav { display: none; }
   .menu-btn { display: inline-grid; }
-  .app-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg-elev); }
-  .hero-card { padding: 20px 12px; }
+  .app-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #090f2a;
+  }
+  :root[data-theme="light"] .app-header {
+    background: #f8fbff;
+    border-bottom-color: rgba(147, 197, 253, 0.55);
+  }
+  .hero-card { padding: 20px 14px; }
   .mode-btn {
     padding: 8px 8px;
     font-size: 0.75rem;
@@ -879,8 +948,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .bar-actions { justify-content: flex-end; width: 100%; }
   .bar-actions .btn-primary { flex: 1; }
   .dl-row { grid-template-columns: 1fr; }
-  .dl-text-link { font-size: 0.78rem; padding: 7px 12px; }
-  .app-icon-item { font-size: 0.8rem; padding: 7px 12px; }
+  .quick-links-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    justify-content: start;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 8px;
+    scrollbar-width: none;
+  }
+  .quick-links-list::-webkit-scrollbar { display: none; }
+  .dl-text-link { font-size: 0.79rem; padding: 8px 13px 8px 8px; }
+  .dl-text-link .tool-ico { width: 24px; height: 24px; font-size: 0.74rem; }
+  .supported-apps-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .app-icon-item { font-size: 0.84rem; padding: 10px 12px; }
   .footer-grid { grid-template-columns: 1fr; gap: 20px; }
   .toast-stack { left: 12px; right: 12px; bottom: 12px; max-width: none; }
 }
@@ -940,8 +1027,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 <main class="container" id="top">
   <!-- 2. UNIVERSAL SEARCH BAR (Paste, Reset, Search) -->
   <section class="hero-card" aria-label="Universal Media Search">
-    <h1>Download Videos &amp; Thumbnails</h1>
-    <p class="hero-sub">Download your favorite supported media from one simple place.</p>
+    <h1 id="heroTitle">Download Videos &amp; Thumbnails</h1>
+    <p class="hero-sub" id="heroSub">Download your favorite supported media from one simple place.</p>
 
     <div class="mode-switch" role="tablist" aria-label="Downloader mode">
       <button class="mode-btn active" type="button" role="tab" aria-selected="true" id="tabVideo" data-mode="video">
@@ -954,14 +1041,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
     <div class="search-box">
       <div class="search-top-row">
-        <span class="detect-pill" id="detectPill"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-detects platform</span>
+        <span class="detect-pill" id="detectPill"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Detects Platform</span>
         <button class="batch-toggle" type="button" id="batchToggle" aria-pressed="false">
           <i class="fa-solid fa-list-check"></i> Batch Mode (Multi-URL)
         </button>
       </div>
 
       <form class="url-bar" id="searchForm" autocomplete="off" novalidate>
-        <input id="urlInput" type="url" inputmode="url" placeholder="Paste YouTube, Instagram, Facebook, Pinterest, Twitter or MP4 link..." aria-label="Media URL">
+        <input id="urlInput" type="url" inputmode="url" placeholder="Paste YouTube, Instagram, Facebook, Pinterest or MP4 link..." aria-label="Media URL">
         <textarea id="batchInput" class="sr-only" placeholder="Paste multiple URLs — one URL per line (up to 20 URLs per batch)..." aria-label="Multiple Media URLs"></textarea>
         <div class="bar-actions">
           <button class="chip-btn" type="button" id="pasteBtn" title="Paste URL from clipboard"><i class="fa-regular fa-paste"></i> Paste</button>
@@ -977,7 +1064,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   <!-- DYNAMIC RESULTS (Only shown once user runs a search) -->
   <section class="results-section" id="videoSection" style="display:none" aria-label="Video Results">
     <div class="section-head">
-      <h2><span class="head-orb"><i class="fa-solid fa-film"></i></span> Video Results</h2>
+      <h2><span class="head-orb"><i class="fa-solid fa-film"></i></span> <span id="videoResultsTitle">Video Results</span></h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-danger btn-sm" type="button" id="cancelQueueBtn" style="display:none">
           <i class="fa-solid fa-stop"></i> Cancel Queue
@@ -996,34 +1083,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
   <section class="results-section" id="thumbSection" style="display:none" aria-label="Thumbnail Results">
     <div class="section-head">
-      <h2><span class="head-orb"><i class="fa-solid fa-image"></i></span> Thumbnail Results</h2>
+      <h2><span class="head-orb"><i class="fa-solid fa-image"></i></span> <span id="thumbResultsTitle">Thumbnail Results</span></h2>
     </div>
     <div id="thumbResults"></div>
   </section>
 
-  <!-- 3. EIGHT COMPACT DOWNLOADER LINKS (Simple text-based, no labels or cards) -->
-  <section class="quick-links-section" aria-label="Downloader Links">
-    <div class="quick-links-list" id="quickLinksList">
-      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="youtube" data-label="YouTube Thumbnail Downloader">YouTube Thumbnail Downloader</button>
-      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="instagram" data-label="Insta Cover Downloader">Insta Cover Downloader</button>
-      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="facebook" data-label="Facebook Cover Downloader">Facebook Cover Downloader</button>
-      <button class="dl-text-link" type="button" data-mode="video" data-plat="instagram" data-label="Instagram Story Downloader">Instagram Story Downloader</button>
-      <button class="dl-text-link" type="button" data-mode="video" data-plat="facebook" data-label="Facebook Story Downloader">Facebook Story Downloader</button>
-      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="pinterest" data-label="Pinterest Image Downloader">Pinterest Image Downloader</button>
-      <button class="dl-text-link" type="button" data-mode="video" data-plat="youtube" data-label="YouTube Post Downloader">YouTube Post Downloader</button>
-      <button class="dl-text-link" type="button" data-mode="video" data-plat="facebook" data-label="Facebook Post Downloader">Facebook Post Downloader</button>
+  <!-- 3. EIGHT SELECTABLE DOWNLOADER TOOLS (Left-Aligned, Compact Horizontal with Icons) -->
+  <section class="quick-links-section" aria-label="Downloader Tools">
+    <div class="quick-links-head">
+      <span>Downloader Tools</span>
     </div>
+    <div class="quick-links-list" id="quickLinksList" role="group" aria-label="Select a downloader tool"></div>
   </section>
 
-  <!-- 4. SUPPORTED APPS (Exact 5 names + icons, no descriptions) -->
+  <!-- 4. SUPPORTED APPS (4 Modern Icon Badges: YouTube, Instagram, Facebook, Pinterest) -->
   <section class="supported-apps-section" id="supportedApps" aria-label="Supported Apps">
     <h2>Supported Apps</h2>
     <div class="supported-apps-row">
-      <span class="app-icon-item"><i class="fa-brands fa-youtube ico-yt" aria-hidden="true"></i> YouTube</span>
-      <span class="app-icon-item"><i class="fa-brands fa-instagram ico-ig" aria-hidden="true"></i> Instagram</span>
-      <span class="app-icon-item"><i class="fa-brands fa-facebook ico-fb" aria-hidden="true"></i> Facebook</span>
-      <span class="app-icon-item"><i class="fa-brands fa-pinterest ico-pi" aria-hidden="true"></i> Pinterest</span>
-      <span class="app-icon-item"><i class="fa-brands fa-twitter ico-tw" aria-hidden="true"></i> Twitter</span>
+      <button class="app-icon-item" type="button" data-app="youtube">
+        <span class="app-icon-badge ico-yt-bg"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+        <span>YouTube</span>
+      </button>
+      <button class="app-icon-item" type="button" data-app="instagram">
+        <span class="app-icon-badge ico-ig-bg"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+        <span>Instagram</span>
+      </button>
+      <button class="app-icon-item" type="button" data-app="facebook">
+        <span class="app-icon-badge ico-fb-bg"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>
+        <span>Facebook</span>
+      </button>
+      <button class="app-icon-item" type="button" data-app="pinterest">
+        <span class="app-icon-badge ico-pi-bg"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i></span>
+        <span>Pinterest</span>
+      </button>
     </div>
   </section>
 </main>
@@ -1238,14 +1330,138 @@ function detectPlatform(raw) {
   return { id: 'unsupported', name: 'Unsupported', sub: host, icon: 'fa-solid fa-triangle-exclamation', url: u };
 }
 
+/* ---------- REUSABLE DOWNLOADER TOOLS REGISTRY (8 TOOLS) ---------- */
+const DOWNLOADER_TOOLS = [
+  {
+    id: 'yt-thumb', label: 'YouTube Thumbnail Downloader',
+    subtitle: 'Paste a YouTube video or Shorts URL to preview and download real verified thumbnail resolutions.',
+    resultsTitle: 'YouTube Thumbnail Results',
+    mode: 'thumbnail', platform: 'youtube', icon: 'fa-regular fa-image', icoColor: '#ef4444',
+    placeholder: 'Paste YouTube video link (e.g. https://www.youtube.com/watch?v=...)'
+  },
+  {
+    id: 'ig-cover', label: 'Insta Cover Downloader',
+    subtitle: 'Paste a public Instagram Reel, Video, or Post URL to fetch its available cover image.',
+    resultsTitle: 'Instagram Cover Results',
+    mode: 'thumbnail', platform: 'instagram', icon: 'fa-brands fa-instagram', icoColor: '#ec4899',
+    placeholder: 'Paste Instagram Reel/Post link (e.g. https://www.instagram.com/reel/...)'
+  },
+  {
+    id: 'fb-cover', label: 'Facebook Cover Downloader',
+    subtitle: 'Paste a public Facebook Video, Reel, or Post URL to fetch its available cover image.',
+    resultsTitle: 'Facebook Cover Results',
+    mode: 'thumbnail', platform: 'facebook', icon: 'fa-brands fa-facebook', icoColor: '#2563eb',
+    placeholder: 'Paste Facebook link (e.g. https://www.facebook.com/watch/?v=...)'
+  },
+  {
+    id: 'ig-story', label: 'Instagram Story Downloader',
+    subtitle: 'Paste an authorized public Instagram Story URL to check available media options.',
+    resultsTitle: 'Instagram Story Results',
+    mode: 'video', platform: 'instagram', icon: 'fa-solid fa-mobile-screen-button', icoColor: '#a855f7',
+    placeholder: 'Paste Instagram Story link (e.g. https://www.instagram.com/stories/...)'
+  },
+  {
+    id: 'fb-story', label: 'Facebook Story Downloader',
+    subtitle: 'Paste an authorized public Facebook Story URL to check available media options.',
+    resultsTitle: 'Facebook Story Results',
+    mode: 'video', platform: 'facebook', icon: 'fa-solid fa-circle-play', icoColor: '#3b82f6',
+    placeholder: 'Paste Facebook Story link (e.g. https://www.facebook.com/stories/...)'
+  },
+  {
+    id: 'pin-img', label: 'Pinterest Image Downloader',
+    subtitle: 'Paste a public Pinterest Pin URL to preview and download its available original image.',
+    resultsTitle: 'Pinterest Image Results',
+    mode: 'thumbnail', platform: 'pinterest', icon: 'fa-brands fa-pinterest', icoColor: '#e11d48',
+    placeholder: 'Paste Pinterest Pin link (e.g. https://www.pinterest.com/pin/...)'
+  },
+  {
+    id: 'yt-post', label: 'YouTube Post Downloader',
+    subtitle: 'Paste a YouTube Video, Shorts, or Post URL to check available media options.',
+    resultsTitle: 'YouTube Post Results',
+    mode: 'video', platform: 'youtube', icon: 'fa-brands fa-youtube', icoColor: '#ef4444',
+    placeholder: 'Paste YouTube Post/Video link (e.g. https://www.youtube.com/watch?v=...)'
+  },
+  {
+    id: 'fb-post', label: 'Facebook Post Downloader',
+    subtitle: 'Paste a public Facebook Post, Video, or Reel URL to check available media options.',
+    resultsTitle: 'Facebook Post Results',
+    mode: 'video', platform: 'facebook', icon: 'fa-brands fa-facebook-f', icoColor: '#2563eb',
+    placeholder: 'Paste Facebook Post link (e.g. https://www.facebook.com/.../posts/...)'
+  }
+];
+
+const DEFAULT_HERO = {
+  video: { title: 'Download Videos & Thumbnails', sub: 'Download your favorite supported media from one simple place.', results: 'Video Results' },
+  thumbnail: { title: 'Thumbnail Downloader', sub: 'Paste a supported video or post URL to fetch real verified thumbnail resolutions.', results: 'Thumbnail Results' }
+};
+
 /* ---------- APP STATE ---------- */
 let currentMode = 'video';
+let activeTool = null; // one of DOWNLOADER_TOOLS or null
 let isBatch = false;
 let queueAbort = null;
 let videoCardsState = [];
 
-function setMode(mode, shouldScroll = false) {
+// Render 8 selectable downloader tool pills dynamically
+const toolsContainer = $('quickLinksList');
+const toolBtnMap = new Map();
+const toolFrag = document.createDocumentFragment();
+DOWNLOADER_TOOLS.forEach(tool => {
+  const b = el('button', {
+    class: 'dl-text-link',
+    type: 'button',
+    'data-tool-id': tool.id,
+    'aria-pressed': 'false',
+    onclick: () => selectTool(tool, true)
+  }, [
+    el('span', { class: 'tool-ico', style: { '--ico-c': tool.icoColor }, html: `<i class="${tool.icon}" aria-hidden="true"></i>` }),
+    el('span', { text: tool.label })
+  ]);
+  toolBtnMap.set(tool.id, b);
+  toolFrag.append(b);
+});
+toolsContainer.append(toolFrag);
+
+function syncToolHighlights() {
+  for (const [id, btn] of toolBtnMap) {
+    const isActive = Boolean(activeTool && activeTool.id === id);
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  }
+}
+
+function updateHeroText() {
+  if (activeTool) {
+    $('heroTitle').textContent = activeTool.label;
+    $('heroSub').textContent = activeTool.subtitle;
+    if (activeTool.mode === 'video') $('videoResultsTitle').textContent = activeTool.resultsTitle;
+    else $('thumbResultsTitle').textContent = activeTool.resultsTitle;
+  } else {
+    const def = DEFAULT_HERO[currentMode];
+    $('heroTitle').textContent = def.title;
+    $('heroSub').textContent = def.sub;
+    $('videoResultsTitle').textContent = 'Video Results';
+    $('thumbResultsTitle').textContent = 'Thumbnail Results';
+  }
+}
+
+const PLATFORM_DISPLAY = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', pinterest: 'Pinterest' };
+
+function selectTool(tool, shouldScroll = true) {
+  activeTool = tool;
+  syncToolHighlights();
+  setMode(tool.mode, shouldScroll, true);
+  updateHeroText();
+  $('urlInput').placeholder = tool.placeholder;
+  updateDetectBadge();
+}
+
+function setMode(mode, shouldScroll = false, keepTool = false) {
   currentMode = mode === 'thumbnail' ? 'thumbnail' : 'video';
+  if (!keepTool && activeTool && activeTool.mode !== currentMode) {
+    activeTool = null;
+    syncToolHighlights();
+  }
   $('tabVideo').classList.toggle('active', currentMode === 'video');
   $('tabVideo').setAttribute('aria-selected', String(currentMode === 'video'));
   $('tabThumb').classList.toggle('active', currentMode === 'thumbnail');
@@ -1261,7 +1477,9 @@ function setMode(mode, shouldScroll = false) {
   }
   $('batchToggle').style.display = currentMode === 'video' ? 'inline-flex' : 'none';
   if (currentMode === 'thumbnail' && isBatch) setBatch(false);
-  updatePlaceholder();
+  updateHeroText();
+  if (!activeTool) updatePlaceholder();
+  updateDetectBadge();
   if (shouldScroll) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(() => $('urlInput').focus({ preventScroll: true }), 260);
@@ -1281,12 +1499,12 @@ function setBatch(on) {
 
 function updatePlaceholder(platKey = null) {
   if (platKey && PLATFORM_EXAMPLES[platKey]) {
-    $('urlInput').placeholder = `Paste ${platKey.toUpperCase()} link, e.g. ${PLATFORM_EXAMPLES[platKey]}`;
+    $('urlInput').placeholder = `Paste ${platKey.toUpperCase()} link (e.g. ${PLATFORM_EXAMPLES[platKey]})`;
     return;
   }
   $('urlInput').placeholder = currentMode === 'thumbnail'
     ? 'Paste YouTube, Instagram, Facebook, Pinterest or image URL...'
-    : 'Paste YouTube, Instagram, Facebook, Pinterest, Twitter or MP4 link...';
+    : 'Paste YouTube, Instagram, Facebook, Pinterest or MP4 link...';
 }
 
 function updateDetectBadge() {
@@ -1302,7 +1520,11 @@ function updateDetectBadge() {
   }
   const val = $('urlInput').value.trim();
   if (!val) {
-    pill.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Auto-detects platform';
+    if (activeTool) {
+      pill.innerHTML = `<i class="${activeTool.icon}"></i> ${esc(activeTool.platform.charAt(0).toUpperCase() + activeTool.platform.slice(1))} Link Ready`;
+    } else {
+      pill.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Detects Platform';
+    }
     return;
   }
   const p = detectPlatform(val);
@@ -1312,6 +1534,9 @@ function updateDetectBadge() {
   } else if (p.id === 'unsupported') {
     pill.classList.add('bad');
     pill.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Unsupported: ${esc(p.sub)}`;
+  } else if (activeTool && p.id !== activeTool.platform && p.id !== 'direct' && p.id !== 'direct-image') {
+    pill.classList.add('bad');
+    pill.innerHTML = `<i class="${p.icon}"></i> Detected ${esc(p.name)} — expected ${esc(activeTool.platform)}`;
   } else {
     pill.classList.add('ok');
     pill.innerHTML = `<i class="${p.icon}"></i> Detected: ${esc(p.sub)}`;
@@ -1326,6 +1551,22 @@ document.querySelectorAll('[data-nav]').forEach(btn => {
 $('batchToggle').addEventListener('click', () => setBatch(!isBatch));
 $('urlInput').addEventListener('input', updateDetectBadge);
 $('batchInput').addEventListener('input', updateDetectBadge);
+
+// Supported Apps quick-selection badges
+const DEFAULT_TOOL_BY_APP = {
+  youtube: 'yt-thumb',
+  instagram: 'ig-cover',
+  facebook: 'fb-cover',
+  pinterest: 'pin-img'
+};
+document.querySelectorAll('[data-app]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const app = btn.dataset.app;
+    const matchTool = DOWNLOADER_TOOLS.find(t => t.id === DEFAULT_TOOL_BY_APP[app]);
+    if (matchTool) selectTool(matchTool, true);
+    else { updatePlaceholder(app); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+});
 
 $('pasteBtn').addEventListener('click', async () => {
   try {
@@ -1353,20 +1594,12 @@ $('resetBtn').addEventListener('click', () => {
   $('cancelQueueBtn').style.display = 'none';
   $('batchStatusBar').style.display = 'none';
   videoCardsState = [];
-  document.querySelectorAll('.dl-text-link').forEach(b => b.classList.remove('active'));
+  activeTool = null;
+  syncToolHighlights();
+  updateHeroText();
   updatePlaceholder();
   updateDetectBadge();
   (isBatch ? $('batchInput') : $('urlInput')).focus();
-});
-
-document.querySelectorAll('.dl-text-link').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.dl-text-link').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    setMode(btn.dataset.mode, true);
-    updatePlaceholder(btn.dataset.plat);
-    notify('info', `${btn.dataset.label} selected — paste a link and click Search.`);
-  });
 });
 
 /* ---------- CLIENT-SIDE FALLBACK RESOLVERS ---------- */
