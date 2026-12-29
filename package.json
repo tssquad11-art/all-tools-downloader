@@ -1,0 +1,9 @@
+{
+  "name": "all-tools-downloader",
+  "version": "1.0.0",
+  "description": "ALL TOOLS — Universal Video & Thumbnail Downloader",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
