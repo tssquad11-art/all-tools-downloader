@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="ALL TOOLS Downloader — Fast, modern Universal Video & Thumbnail Downloader for YouTube, Instagram, Facebook, Pinterest, Telegram, Snapchat, X and direct media links.">
+<meta name="description" content="ALL TOOLS Downloader — Download Videos & Thumbnails from YouTube, Instagram, Facebook, Pinterest and Twitter.">
 <meta name="theme-color" content="#060b21">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d2ff'/%3E%3Cstop offset='0.5' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%239333ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 16v22m0 0l-9-9m9 9l9-9M18 46h28' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -96,6 +96,8 @@ html {
 body {
   margin: 0;
   min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
@@ -103,7 +105,6 @@ body {
   position: relative;
 }
 
-/* Single GPU-composited background layer (no background-attachment:fixed scroll jank!) */
 body::before {
   content: '';
   position: fixed;
@@ -175,7 +176,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   min-width: 0;
 }
 
-.brand-orb {
+.brand-orb,
+.brand-mark {
   width: 38px;
   height: 38px;
   border-radius: 13px;
@@ -189,8 +191,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-text strong { font-size: 1rem; white-space: nowrap; }
-.brand-text span { font-size: 0.64rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--primary-2); font-weight: 700; }
+.brand-text strong, .brand-text > span:first-child { font-size: 1rem; font-weight: 800; white-space: nowrap; }
+.brand-text span.sub, .brand-text small { font-size: 0.64rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--primary-2); font-weight: 700; }
 
 .top-nav { display: flex; align-items: center; gap: 6px; }
 .nav-link {
@@ -251,15 +253,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- MAIN LAYOUT ---------- */
 .container {
   max-width: 1180px;
+  width: 100%;
   margin: 0 auto;
-  padding: 20px 16px 48px;
+  padding: 20px 16px 36px;
+  flex: 1;
 }
 
-/* ---------- HERO SECTION ---------- */
+/* ---------- 1. UNIVERSAL SEARCH BAR HERO ---------- */
 .hero-card {
   position: relative;
   border-radius: 26px;
-  padding: clamp(22px, 4vw, 38px) clamp(16px, 3.6vw, 34px);
+  padding: clamp(22px, 4vw, 36px) clamp(16px, 3.6vw, 32px);
   background:
     radial-gradient(circle at 8% 12%, rgba(0, 210, 255, 0.24), transparent 44%),
     radial-gradient(circle at 92% 18%, rgba(147, 51, 234, 0.3), transparent 46%),
@@ -268,39 +272,40 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   box-shadow: var(--shadow-md);
   color: #fff;
   text-align: center;
-  margin-bottom: 22px;
 }
 
 .hero-card h1 {
   margin: 0 0 8px;
-  font-size: clamp(1.58rem, 4.2vw, 2.55rem);
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
 .hero-sub {
-  margin: 0 auto 20px;
-  max-width: 580px;
-  font-size: clamp(0.9rem, 1.8vw, 1.04rem);
+  margin: 0 auto 18px;
+  max-width: 560px;
+  font-size: clamp(0.88rem, 1.8vw, 1.02rem);
   color: rgba(241, 245, 249, 0.9);
 }
 
-/* Mode Segmented Switch (Video vs Thumbnail) */
+/* Mode Switch Tabs */
 .mode-switch {
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 5px;
   padding: 5px;
   border-radius: 999px;
   background: rgba(8, 14, 38, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  margin: 0 auto 18px;
+  margin: 0 auto 16px;
   max-width: 440px;
   width: 100%;
+  min-width: 0;
 }
 
 .mode-btn {
+  min-width: 0;
   min-height: 40px;
   border-radius: 999px;
   padding: 8px 14px;
@@ -455,7 +460,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .chip-btn:hover { background: rgba(148, 163, 184, 0.32); }
 .chip-btn:active { transform: scale(0.95); }
 
-/* ---------- BUTTONS (Exact ALL TOOLS Gradient Bubbles) ---------- */
+/* ---------- BUTTONS ---------- */
 .btn {
   min-height: 42px;
   padding: 0 20px;
@@ -467,45 +472,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   justify-content: center;
   gap: 8px;
   white-space: nowrap;
-  transition: transform 0.14s var(--ease), box-shadow 0.16s, opacity 0.14s, filter 0.14s;
+  transition: transform 0.14s var(--ease), box-shadow 0.16s, opacity 0.14s;
 }
 .btn:active:not(:disabled) { transform: scale(0.96); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-.btn-primary {
-  background: var(--chart-grad);
-  color: #fff;
-  box-shadow: var(--chart-glow), var(--chart-rim);
-}
+.btn-primary { background: var(--chart-grad); color: #fff; box-shadow: var(--chart-glow), var(--chart-rim); }
 .btn-primary:hover:not(:disabled) { background: var(--chart-grad-hover); }
-
-.btn-success {
-  background: var(--chart-green);
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.34), var(--chart-rim);
-}
-
-.btn-secondary {
-  background: var(--surface-2);
-  border: 1.5px solid var(--border);
-  color: var(--text);
-}
+.btn-success { background: var(--chart-green); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.34), var(--chart-rim); }
+.btn-secondary { background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text); }
 .btn-secondary:hover:not(:disabled) { border-color: var(--primary-2); color: var(--primary-2); }
-
-.btn-danger {
-  background: var(--danger-soft);
-  border: 1.5px solid rgba(239, 68, 68, 0.45);
-  color: #fca5a5;
-}
+.btn-danger { background: var(--danger-soft); border: 1.5px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
 :root[data-theme="light"] .btn-danger { color: #b91c1c; }
-
 .btn-sm { min-height: 36px; padding: 0 14px; font-size: 0.8rem; }
-.btn-block { width: 100%; }
 
-/* Spinner */
 .spinner {
-  width: 16px; height: 16px;
-  border-radius: 50%;
+  width: 16px; height: 16px; border-radius: 50%;
   border: 2.5px solid rgba(255, 255, 255, 0.35);
   border-top-color: #fff;
   animation: spin 0.7s linear infinite;
@@ -513,57 +494,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- SUPPORTED PLATFORMS STRIP ---------- */
-.platforms-strip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.plat-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #fff;
-  transition: transform 0.14s, background-color 0.14s, border-color 0.14s;
-}
-.plat-pill:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.22); }
-.plat-pill.selected {
-  background: #fff;
-  color: #1e3a8a;
-  border-color: #fff;
-}
-
-/* ---------- SECTIONS & CARDS ---------- */
-.section { margin-top: 26px; content-visibility: auto; contain-intrinsic-size: 0 260px; }
+/* ---------- DYNAMIC RESULTS AREAS (Hidden until Search runs) ---------- */
+.results-section { margin-top: 20px; }
 .section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .section-head h2 {
   margin: 0;
-  font-size: clamp(1.12rem, 2.4vw, 1.38rem);
+  font-size: clamp(1.06rem, 2.2vw, 1.28rem);
   font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
-.section-head .head-orb {
-  width: 34px; height: 34px; border-radius: 50%;
+.head-orb {
+  width: 32px; height: 32px; border-radius: 50%;
   display: inline-grid; place-items: center;
-  color: #fff; font-size: 0.9rem;
+  color: #fff; font-size: 0.86rem;
   background: var(--chart-grad);
   box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
 }
@@ -577,74 +529,44 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   contain: layout style;
 }
 
-/* Callout Banner */
 .callout {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  margin-top: 12px;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px; border-radius: 14px;
+  font-size: 0.84rem; line-height: 1.5; margin-top: 10px;
 }
 .callout i { margin-top: 2px; flex-shrink: 0; }
 .callout-info { background: var(--primary-soft); border: 1px solid var(--border-strong); color: var(--text); }
 .callout-warn { background: var(--warning-soft); border: 1px solid rgba(245, 158, 11, 0.42); color: var(--text); }
 .callout-danger { background: var(--danger-soft); border: 1px solid rgba(239, 68, 68, 0.45); color: var(--text); }
-.callout-success { background: var(--success-soft); border: 1px solid rgba(16, 185, 129, 0.45); color: var(--text); }
 
-/* ---------- BATCH QUEUE BAR ---------- */
 .batch-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 11px 15px; border-radius: 14px;
+  background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 12px;
 }
 .batch-stats { font-size: 0.84rem; font-weight: 700; color: var(--text-2); }
 
-/* ---------- MEDIA / VIDEO RESULT CARDS ---------- */
 .results-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
-
 .media-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  contain: layout style paint;
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; contain: layout style paint;
 }
-
 .mc-preview {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: #070d1a;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
+  position: relative; aspect-ratio: 16 / 9; background: #070d1a;
+  overflow: hidden; display: grid; place-items: center;
 }
-.mc-preview img, .mc-preview video {
-  width: 100%; height: 100%; object-fit: cover;
-}
+.mc-preview img, .mc-preview video { width: 100%; height: 100%; object-fit: cover; }
 .mc-badge {
   position: absolute; top: 10px; left: 10px;
   display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 11px; border-radius: 999px;
   font-size: 0.72rem; font-weight: 700;
-  background: rgba(6, 11, 33, 0.84);
-  color: #fff;
+  background: rgba(6, 11, 33, 0.84); color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 .mc-dur {
@@ -653,191 +575,272 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-size: 0.72rem; font-weight: 700;
   background: rgba(6, 11, 33, 0.86); color: #fff;
 }
-
 .mc-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .mc-title {
-  margin: 0;
-  font-size: 0.96rem;
-  font-weight: 700;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  margin: 0; font-size: 0.96rem; font-weight: 700; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .mc-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
 .select {
-  width: 100%;
-  min-height: 42px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 0.84rem;
-  font-weight: 600;
+  width: 100%; min-height: 42px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 0.84rem; font-weight: 600;
 }
-
 .prog-wrap { margin-top: 4px; }
-.prog-track {
-  height: 9px; border-radius: 999px;
-  background: rgba(15, 23, 56, 0.55);
-  overflow: hidden;
-}
+.prog-track { height: 9px; border-radius: 999px; background: rgba(15, 23, 56, 0.55); overflow: hidden; }
 :root[data-theme="light"] .prog-track { background: #dbeafe; }
-.prog-fill {
-  height: 100%; width: 0%;
-  border-radius: 999px;
-  background: var(--chart-grad);
-  transition: width 0.14s linear;
-}
-.prog-label { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; display: flex; justify-content: space-between; }
-
+.prog-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--chart-grad); transition: width 0.14s linear; }
+.prog-label { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
 .mc-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 .mc-actions .btn { flex: 1; min-width: 120px; }
 
-/* ---------- THUMBNAIL VARIANT CARDS ---------- */
-.thumb-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-}
-
-.thumb-preview-box {
-  border-radius: 18px;
-  overflow: hidden;
-  background: #070d1a;
-  border: 1px solid var(--border);
-}
+.thumb-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.thumb-preview-box { border-radius: 18px; overflow: hidden; background: #070d1a; border: 1px solid var(--border); }
 .thumb-preview-box img { width: 100%; height: auto; max-height: 400px; object-fit: contain; margin: 0 auto; }
-
 .res-list { display: flex; flex-direction: column; gap: 9px; }
 .res-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 14px;
-  border-radius: 16px;
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
-  cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border-radius: 16px; border: 1.5px solid var(--border);
+  background: var(--surface-2); cursor: pointer; text-align: left; width: 100%;
   transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
-  text-align: left;
-  width: 100%;
 }
 .res-item:hover { border-color: var(--primary-2); }
-.res-item.active {
-  background: var(--chart-grad);
-  border-color: rgba(186, 230, 253, 0.8);
-  color: #fff;
-  box-shadow: var(--chart-glow), var(--chart-rim);
-}
+.res-item.active { background: var(--chart-grad); border-color: rgba(186, 230, 253, 0.8); color: #fff; box-shadow: var(--chart-glow), var(--chart-rim); }
 .res-item .ri-left strong { display: block; font-size: 0.88rem; }
 .res-item .ri-left span { font-size: 0.74rem; opacity: 0.82; }
-.res-item .ri-badge {
-  padding: 3px 9px; border-radius: 999px;
-  font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.16);
-}
-
+.res-item .ri-badge { padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; background: rgba(255, 255, 255, 0.16); }
 .dl-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 
-/* ---------- PLATFORM-SPECIFIC LABELS GRID ---------- */
-.labels-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 14px;
+/* ---------- 2. COMPACT EIGHT DOWNLOADER LINKS (Simple text-based layout) ---------- */
+.quick-links-section {
+  margin-top: 22px;
+  text-align: center;
 }
 
-.pg-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 16px;
-  box-shadow: var(--shadow-sm);
-  contain: layout style;
-}
-
-.pg-head {
+.quick-links-list {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.pg-orb {
-  width: 38px; height: 38px; border-radius: 50%;
-  display: grid; place-items: center;
-  font-size: 1.05rem; color: #fff;
-  flex-shrink: 0;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
-}
-
-.pg-head h3 { margin: 0; font-size: 0.96rem; font-weight: 800; }
-
-.pg-links { display: flex; flex-direction: column; gap: 6px; }
-.pg-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 12px;
+.dl-text-link {
+  padding: 8px 14px;
+  border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-2);
-  background: var(--surface-2);
-  border: 1px solid transparent;
-  transition: border-color 0.14s, color 0.14s, transform 0.12s;
-  text-align: left;
-  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: color 0.14s, border-color 0.14s, background-color 0.14s;
+  white-space: nowrap;
 }
-.pg-link:hover { border-color: var(--primary-2); color: var(--primary-2); transform: translateX(2px); }
-.pg-link small { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+.dl-text-link:hover,
+.dl-text-link.active {
+  color: var(--primary-2);
+  border-color: var(--primary-2);
+  background: var(--primary-soft);
+}
 
-/* Empty / Placeholder Card */
-.empty-state {
+/* ---------- 3. SUPPORTED APPS (Clean Icon Row, Zero Descriptions) ---------- */
+.supported-apps-section {
+  margin-top: 28px;
   text-align: center;
-  padding: 32px 18px;
-  color: var(--text-muted);
 }
-.empty-state i { font-size: 2.2rem; opacity: 0.55; margin-bottom: 10px; display: block; color: var(--primary-2); }
-.empty-state p { margin: 4px 0 0; font-size: 0.88rem; }
 
-/* Footer */
-.site-footer {
+.supported-apps-section h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1rem, 2.2vw, 1.18rem);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.supported-apps-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.app-icon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: border-color 0.14s, transform 0.14s;
+}
+.app-icon-item:hover {
+  border-color: var(--primary-2);
+  transform: translateY(-1px);
+}
+.app-icon-item i { font-size: 1.08rem; }
+.ico-yt { color: #ef4444; }
+.ico-ig { color: #ec4899; }
+.ico-fb { color: #3b82f6; }
+.ico-pi { color: #e11d48; }
+.ico-tw { color: #38bdf8; }
+
+/* ---------- 4, 5 & 6. EXACT ORIGINAL ALL TOOLS FOOTER ---------- */
+.app-footer {
+  background: var(--bg-elev);
   border-top: 1px solid var(--border);
-  padding: 20px 16px 28px;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  padding: 36px 22px 24px;
+  margin-top: 28px;
   content-visibility: auto;
-  contain-intrinsic-size: 0 90px;
+  contain-intrinsic-size: 0 280px;
 }
-.site-footer p { margin: 4px 0; }
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1.25fr;
+  gap: 26px;
+  margin-bottom: 28px;
+}
+
+.footer-col h4 {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.footer-tagline {
+  font-weight: 600;
+  color: var(--primary-2);
+  font-size: 0.9rem;
+  margin: 8px 0 6px;
+}
+
+.footer-desc {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.footer-links button,
+.footer-links a {
+  color: var(--text-2);
+  font-size: 0.87rem;
+  text-align: left;
+  transition: color 0.15s, transform 0.15s;
+  display: inline-block;
+}
+
+.footer-links button:hover,
+.footer-links a:hover {
+  color: var(--primary-2);
+  transform: translateX(3px);
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.profile-photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-2);
+  flex-shrink: 0;
+  background: var(--surface-2);
+}
+
+.profile-meta strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.profile-meta span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 1.08rem;
+  transition: transform 0.18s var(--ease), color 0.18s, background 0.18s, border-color 0.18s;
+}
+
+.social-btn:hover { transform: translateY(-3px); color: #fff; border-color: transparent; }
+.social-btn.ig:hover { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+.social-btn.yt:hover { background: #ff0000; }
+.social-btn.fb:hover { background: #1877f2; }
+.social-btn.tg:hover { background: #229ed9; }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
 
 /* Toasts */
 .toast-stack {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 80;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  position: fixed; right: 16px; bottom: 16px; z-index: 80;
+  display: flex; flex-direction: column; gap: 8px;
   max-width: min(360px, calc(100vw - 32px));
 }
 .toast {
   display: flex; align-items: flex-start; gap: 10px;
   padding: 12px 14px; border-radius: 16px;
-  background: var(--bg-elev);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-md);
-  color: var(--text);
-  font-size: 0.84rem;
+  background: var(--bg-elev); border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md); color: var(--text); font-size: 0.84rem;
   animation: popIn 0.18s var(--ease);
 }
 .toast.success i { color: var(--success); }
@@ -846,16 +849,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .toast.info i { color: var(--primary-2); }
 @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
 
-/* Platform Orb Colors */
-.c-yt { background: linear-gradient(135deg, #ef4444, #b91c1c); }
-.c-ig { background: linear-gradient(135deg, #f59e0b, #ec4899, #7c3aed); }
-.c-fb { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-.c-pi { background: linear-gradient(135deg, #e11d48, #be123c); }
-.c-tg { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
-.c-sc { background: linear-gradient(135deg, #facc15, #eab308); color: #0f172a !important; }
-.c-xx { background: linear-gradient(135deg, #334155, #0f172a); }
-
 /* ---------- RESPONSIVE MOBILE ---------- */
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 820px) {
   .thumb-layout { grid-template-columns: 1fr; }
 }
@@ -874,15 +872,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     text-align: center;
   }
   .url-bar:not(.batch-mode) {
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: 20px;
-    padding: 10px;
+    flex-direction: column; align-items: stretch;
+    border-radius: 20px; padding: 10px;
   }
   .url-bar:not(.batch-mode) input { padding: 8px 6px; }
   .bar-actions { justify-content: flex-end; width: 100%; }
   .bar-actions .btn-primary { flex: 1; }
   .dl-row { grid-template-columns: 1fr; }
+  .dl-text-link { font-size: 0.78rem; padding: 7px 12px; }
+  .app-icon-item { font-size: 0.8rem; padding: 7px 12px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 20px; }
   .toast-stack { left: 12px; right: 12px; bottom: 12px; max-width: none; }
 }
 
@@ -893,13 +892,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 </head>
 <body>
 
+<!-- 1. HEADER -->
 <header class="app-header">
   <div class="header-inner">
     <a class="brand" href="#top" id="brandLink" aria-label="ALL TOOLS Downloader Home">
       <span class="brand-orb"><i class="fa-solid fa-cloud-arrow-down"></i></span>
       <span class="brand-text">
         <strong>ALL TOOLS</strong>
-        <span>Downloader</span>
+        <span class="sub">Downloader</span>
       </span>
     </a>
 
@@ -910,8 +910,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       <button class="nav-link" type="button" data-nav="thumbnail">
         <i class="fa-solid fa-image"></i> Thumbnail Downloader
       </button>
-      <a class="nav-link" href="#platforms">
-        <i class="fa-solid fa-layer-group"></i> Platforms
+      <a class="nav-link" href="#supportedApps">
+        <i class="fa-solid fa-layer-group"></i> Supported Apps
       </a>
     </nav>
 
@@ -934,11 +934,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   </div>
   <button class="drawer-link active" type="button" data-nav="video"><i class="fa-solid fa-film"></i> Video Downloader</button>
   <button class="drawer-link" type="button" data-nav="thumbnail"><i class="fa-solid fa-image"></i> Thumbnail Downloader</button>
-  <a class="drawer-link" href="#platforms" id="drawerPlatforms"><i class="fa-solid fa-layer-group"></i> Supported Platforms</a>
+  <a class="drawer-link" href="#supportedApps" id="drawerApps"><i class="fa-solid fa-layer-group"></i> Supported Apps</a>
 </aside>
 
 <main class="container" id="top">
-  <!-- HERO + UNIVERSAL SMART SEARCH BAR -->
+  <!-- 2. UNIVERSAL SEARCH BAR (Paste, Reset, Search) -->
   <section class="hero-card" aria-label="Universal Media Search">
     <h1>Download Videos &amp; Thumbnails</h1>
     <p class="hero-sub">Download your favorite supported media from one simple place.</p>
@@ -961,33 +961,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       </div>
 
       <form class="url-bar" id="searchForm" autocomplete="off" novalidate>
-        <input id="urlInput" type="url" inputmode="url" placeholder="Paste YouTube, Instagram, Facebook, Pinterest, Telegram, Snapchat, X or MP4 link..." aria-label="Media URL">
+        <input id="urlInput" type="url" inputmode="url" placeholder="Paste YouTube, Instagram, Facebook, Pinterest, Twitter or MP4 link..." aria-label="Media URL">
         <textarea id="batchInput" class="sr-only" placeholder="Paste multiple URLs — one URL per line (up to 20 URLs per batch)..." aria-label="Multiple Media URLs"></textarea>
         <div class="bar-actions">
-          <button class="chip-btn" type="button" id="pasteBtn" title="Paste from clipboard"><i class="fa-regular fa-paste"></i> Paste</button>
-          <button class="chip-btn" type="button" id="clearBtn" title="Clear input"><i class="fa-solid fa-xmark"></i> Clear</button>
+          <button class="chip-btn" type="button" id="pasteBtn" title="Paste URL from clipboard"><i class="fa-regular fa-paste"></i> Paste</button>
+          <button class="chip-btn" type="button" id="resetBtn" title="Reset search"><i class="fa-solid fa-rotate-left"></i> Reset</button>
           <button class="btn btn-primary" type="submit" id="searchBtn">
             <i class="fa-solid fa-magnifying-glass"></i> <span>Search</span>
           </button>
         </div>
       </form>
     </div>
-
-    <div class="platforms-strip" id="platformsBar" aria-label="Supported Platforms">
-      <button class="plat-pill" type="button" data-plat="youtube"><i class="fa-brands fa-youtube"></i> YouTube</button>
-      <button class="plat-pill" type="button" data-plat="instagram"><i class="fa-brands fa-instagram"></i> Instagram</button>
-      <button class="plat-pill" type="button" data-plat="facebook"><i class="fa-brands fa-facebook"></i> Facebook</button>
-      <button class="plat-pill" type="button" data-plat="pinterest"><i class="fa-brands fa-pinterest"></i> Pinterest</button>
-      <button class="plat-pill" type="button" data-plat="telegram"><i class="fa-brands fa-telegram"></i> Telegram</button>
-      <button class="plat-pill" type="button" data-plat="snapchat"><i class="fa-brands fa-snapchat"></i> Snapchat</button>
-      <button class="plat-pill" type="button" data-plat="x"><i class="fa-brands fa-x-twitter"></i> X (Twitter)</button>
-    </div>
   </section>
 
-  <!-- FEATURE 1: UNIVERSAL VIDEO DOWNLOADER RESULTS -->
-  <section class="section" id="videoSection" aria-label="Universal Video Downloader">
+  <!-- DYNAMIC RESULTS (Only shown once user runs a search) -->
+  <section class="results-section" id="videoSection" style="display:none" aria-label="Video Results">
     <div class="section-head">
-      <h2><span class="head-orb"><i class="fa-solid fa-film"></i></span> Video Downloader</h2>
+      <h2><span class="head-orb"><i class="fa-solid fa-film"></i></span> Video Results</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-danger btn-sm" type="button" id="cancelQueueBtn" style="display:none">
           <i class="fa-solid fa-stop"></i> Cancel Queue
@@ -997,49 +987,102 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         </button>
       </div>
     </div>
-
     <div id="batchStatusBar" class="batch-bar" style="display:none">
       <span class="batch-stats" id="batchStats">Ready</span>
       <span style="font-size:0.76rem;color:var(--text-muted)">Controlled queue: max 2 concurrent requests</span>
     </div>
+    <div id="videoResults"></div>
+  </section>
 
-    <div id="videoResults">
-      <div class="panel empty-state">
-        <i class="fa-solid fa-photo-film"></i>
-        <strong>Paste a public video URL above to begin</strong>
-        <p>Automatically detects YouTube, Instagram, Facebook, Pinterest, Telegram, Snapchat, X, or direct MP4/WebM links. Enable Batch Mode to process multiple URLs at once.</p>
-      </div>
+  <section class="results-section" id="thumbSection" style="display:none" aria-label="Thumbnail Results">
+    <div class="section-head">
+      <h2><span class="head-orb"><i class="fa-solid fa-image"></i></span> Thumbnail Results</h2>
+    </div>
+    <div id="thumbResults"></div>
+  </section>
+
+  <!-- 3. EIGHT COMPACT DOWNLOADER LINKS (Simple text-based, no labels or cards) -->
+  <section class="quick-links-section" aria-label="Downloader Links">
+    <div class="quick-links-list" id="quickLinksList">
+      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="youtube" data-label="YouTube Thumbnail Downloader">YouTube Thumbnail Downloader</button>
+      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="instagram" data-label="Insta Cover Downloader">Insta Cover Downloader</button>
+      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="facebook" data-label="Facebook Cover Downloader">Facebook Cover Downloader</button>
+      <button class="dl-text-link" type="button" data-mode="video" data-plat="instagram" data-label="Instagram Story Downloader">Instagram Story Downloader</button>
+      <button class="dl-text-link" type="button" data-mode="video" data-plat="facebook" data-label="Facebook Story Downloader">Facebook Story Downloader</button>
+      <button class="dl-text-link" type="button" data-mode="thumbnail" data-plat="pinterest" data-label="Pinterest Image Downloader">Pinterest Image Downloader</button>
+      <button class="dl-text-link" type="button" data-mode="video" data-plat="youtube" data-label="YouTube Post Downloader">YouTube Post Downloader</button>
+      <button class="dl-text-link" type="button" data-mode="video" data-plat="facebook" data-label="Facebook Post Downloader">Facebook Post Downloader</button>
     </div>
   </section>
 
-  <!-- FEATURE 2: UNIVERSAL THUMBNAIL DOWNLOADER SECTION -->
-  <section class="section" id="thumbSection" style="display:none" aria-label="Universal Thumbnail Downloader">
-    <div class="section-head">
-      <h2><span class="head-orb"><i class="fa-solid fa-image"></i></span> Thumbnail Downloader</h2>
+  <!-- 4. SUPPORTED APPS (Exact 5 names + icons, no descriptions) -->
+  <section class="supported-apps-section" id="supportedApps" aria-label="Supported Apps">
+    <h2>Supported Apps</h2>
+    <div class="supported-apps-row">
+      <span class="app-icon-item"><i class="fa-brands fa-youtube ico-yt" aria-hidden="true"></i> YouTube</span>
+      <span class="app-icon-item"><i class="fa-brands fa-instagram ico-ig" aria-hidden="true"></i> Instagram</span>
+      <span class="app-icon-item"><i class="fa-brands fa-facebook ico-fb" aria-hidden="true"></i> Facebook</span>
+      <span class="app-icon-item"><i class="fa-brands fa-pinterest ico-pi" aria-hidden="true"></i> Pinterest</span>
+      <span class="app-icon-item"><i class="fa-brands fa-twitter ico-tw" aria-hidden="true"></i> Twitter</span>
     </div>
-
-    <div id="thumbResults">
-      <div class="panel empty-state">
-        <i class="fa-regular fa-images"></i>
-        <strong>Paste a video or post URL to fetch real thumbnails</strong>
-        <p>Verifies actual available resolutions (never upscaled or invented). Download as JPG, PNG, or Original image.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PLATFORM-SPECIFIC TOOL LABELS (ALL ROUTE THROUGH THE 2 CORE SYSTEMS) -->
-  <section class="section" id="platforms" aria-label="Platform-Specific Downloaders">
-    <div class="section-head">
-      <h2><span class="head-orb"><i class="fa-solid fa-globe"></i></span> Supported Platforms &amp; Options</h2>
-    </div>
-
-    <div class="labels-groups" id="platformLabelsGrid"></div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <p><strong>ALL TOOLS Downloader</strong> — Universal Video &amp; Thumbnail Downloader</p>
-  <p>Only authorized public media is supported. Respect creator rights, platform terms, and privacy. &copy; <span id="yr"></span> ALL TOOLS.</p>
+<!-- 5. WEBSITE DETAILS & MY PHOTO + 6. EXISTING SOCIAL MEDIA LINKS + 7. BOTTOM FOOTER -->
+<footer class="app-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand" style="margin-bottom:6px;cursor:default">
+          <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="brand-text"><span>ALL TOOLS</span><small>Pro Editing Suite</small></span>
+        </div>
+        <p class="footer-tagline">All Your Essential Tools in One Place.</p>
+        <p class="footer-desc">ALL TOOLS provides professional browser-side studios for image editing, video editing, audio editing, bulk image compression, PDF management, and everyday utilities — along with this dedicated Video &amp; Thumbnail Downloader.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Website Info</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-nav="video">Video Downloader</button></li>
+          <li><button type="button" data-nav="thumbnail">Thumbnail Downloader</button></li>
+          <li><a href="#supportedApps">Supported Apps</a></li>
+          <li><a href="https://all-tools-tawny.vercel.app" target="_blank" rel="noopener noreferrer">ALL TOOLS Main Site</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>My Profile</h4>
+        <div class="profile-card">
+          <img class="profile-photo" id="ownerPhoto" src="data:image/jpeg;base64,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" alt="Technical Aakash profile photo" width="68" height="68" loading="lazy">
+          <div class="profile-meta">
+            <strong>Technical Aakash</strong>
+            <span>Creator of ALL TOOLS &amp; Tech Content Creator. Building fast, privacy-first browser utilities.</span>
+          </div>
+        </div>
+        <h4 style="margin-top:10px">Connect</h4>
+        <div class="social-row">
+          <a class="social-btn ig" href="https://www.instagram.com/technical_aakash.tech?knvt=MXEyeDk0MHBrMzdyYw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram — Technical Aakash">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a class="social-btn yt" href="https://youtube.com/@technicalaakash15?si=cdG16xKJ2cnlYz7u" target="_blank" rel="noopener noreferrer" aria-label="YouTube — Technical Aakash">
+            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+          </a>
+          <a class="social-btn fb" href="https://www.facebook.com/share/1G2aEXJ4At/" target="_blank" rel="noopener noreferrer" aria-label="Facebook — Technical Aakash">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+          <a class="social-btn tg" href="https://t.me/Tseditseditor" target="_blank" rel="noopener noreferrer" aria-label="Telegram — Tseditseditor">
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span id="footerCopy">© 2026 ALL TOOLS. All Rights Reserved.</span>
+      <span>Browser-side processing • No sign-up required</span>
+    </div>
+  </div>
 </footer>
 
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
@@ -1047,14 +1090,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 <script>
 'use strict';
 
-/* =====================================================================
-   CONFIG & HELPERS
-   Uses same-origin Vercel serverless API (/api/info, /api/proxy) when
-   available, with automatic client-side fallback for YouTube oEmbed +
-   real verified YouTube thumbnail variants & direct MP4/WebM/JPG/PNG URLs
-   so this single index.html also works standalone in WebViews / hosting!
-   ===================================================================== */
-const API_BASE = ''; // Optional: set to deployed backend URL when hosting index.html standalone
+const API_BASE = '';
 const MAX_BATCH = 20;
 const MAX_CONCURRENT = 2;
 
@@ -1128,9 +1164,9 @@ function toggleDrawer(open) {
 $('menuOpen').addEventListener('click', () => toggleDrawer(true));
 $('menuClose').addEventListener('click', () => toggleDrawer(false));
 $('drawerBackdrop').addEventListener('click', () => toggleDrawer(false));
-$('drawerPlatforms').addEventListener('click', () => toggleDrawer(false));
+$('drawerApps').addEventListener('click', () => toggleDrawer(false));
 
-/* ---------- PLATFORM DETECTION & EXAMPLES ---------- */
+/* ---------- PLATFORM DETECTION ---------- */
 const PLATFORM_EXAMPLES = {
   youtube:   'https://www.youtube.com/watch?v=...',
   instagram: 'https://www.instagram.com/reel/...',
@@ -1168,46 +1204,45 @@ function detectPlatform(raw) {
   if (!u) return null;
   const host = u.hostname.replace(/^www\./, '').replace(/^m\./, '').toLowerCase();
   const path = u.pathname.toLowerCase();
-  if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u.pathname)) return { id: 'direct', name: 'Direct Video', sub: 'Direct File', icon: 'fa-solid fa-film', cls: 'c-fb', url: u };
-  if (/\.(jpe?g|png|webp)(\?|$)/i.test(u.pathname)) return { id: 'direct-image', name: 'Direct Image', sub: 'Image File', icon: 'fa-solid fa-image', cls: 'c-ig', url: u };
+  if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(u.pathname)) return { id: 'direct', name: 'Direct Video', sub: 'Direct File', icon: 'fa-solid fa-film', url: u };
+  if (/\.(jpe?g|png|webp)(\?|$)/i.test(u.pathname)) return { id: 'direct-image', name: 'Direct Image', sub: 'Image File', icon: 'fa-solid fa-image', url: u };
   if (['youtu.be', 'youtube.com', 'music.youtube.com', 'youtube-nocookie.com'].includes(host)) {
-    return { id: 'youtube', name: 'YouTube', sub: path.startsWith('/shorts/') ? 'YouTube Shorts' : 'YouTube Video', icon: 'fa-brands fa-youtube', cls: 'c-yt', url: u };
+    return { id: 'youtube', name: 'YouTube', sub: path.startsWith('/shorts/') ? 'YouTube Shorts' : 'YouTube Video', icon: 'fa-brands fa-youtube', url: u };
   }
   if (host === 'instagram.com' || host === 'ddinstagram.com') {
     let sub = 'Instagram Post';
     if (path.includes('/reel/') || path.includes('/reels/')) sub = 'Instagram Reels';
     else if (path.includes('/stories/')) sub = 'Instagram Story';
     else if (path.includes('/tv/')) sub = 'Instagram Video';
-    return { id: 'instagram', name: 'Instagram', sub, icon: 'fa-brands fa-instagram', cls: 'c-ig', url: u };
+    return { id: 'instagram', name: 'Instagram', sub, icon: 'fa-brands fa-instagram', url: u };
   }
   if (['facebook.com', 'fb.watch', 'web.facebook.com'].includes(host)) {
     let sub = 'Facebook Video';
     if (path.includes('/reel/')) sub = 'Facebook Reels';
+    else if (path.includes('/stories/')) sub = 'Facebook Story';
     else if (path.includes('/posts/') || path.includes('/photo')) sub = 'Facebook Post';
-    return { id: 'facebook', name: 'Facebook', sub, icon: 'fa-brands fa-facebook', cls: 'c-fb', url: u };
+    return { id: 'facebook', name: 'Facebook', sub, icon: 'fa-brands fa-facebook', url: u };
   }
   if (host === 'pinterest.com' || host === 'pin.it' || host.endsWith('.pinterest.com')) {
-    return { id: 'pinterest', name: 'Pinterest', sub: 'Pinterest Media', icon: 'fa-brands fa-pinterest', cls: 'c-pi', url: u };
+    return { id: 'pinterest', name: 'Pinterest', sub: 'Pinterest Media', icon: 'fa-brands fa-pinterest', url: u };
   }
   if (['t.me', 'telegram.me', 'telegram.dog'].includes(host)) {
-    return { id: 'telegram', name: 'Telegram', sub: 'Telegram Media', icon: 'fa-brands fa-telegram', cls: 'c-tg', url: u };
+    return { id: 'telegram', name: 'Telegram', sub: 'Telegram Media', icon: 'fa-brands fa-telegram', url: u };
   }
   if (host === 'snapchat.com' || host === 'story.snapchat.com') {
-    return { id: 'snapchat', name: 'Snapchat', sub: path.includes('/spotlight/') ? 'Snapchat Spotlight' : 'Snapchat Media', icon: 'fa-brands fa-snapchat', cls: 'c-sc', url: u };
+    return { id: 'snapchat', name: 'Snapchat', sub: path.includes('/spotlight/') ? 'Snapchat Spotlight' : 'Snapchat Media', icon: 'fa-brands fa-snapchat', url: u };
   }
   if (['x.com', 'twitter.com', 'mobile.twitter.com'].includes(host)) {
-    return { id: 'x', name: 'X (Twitter)', sub: 'X Video', icon: 'fa-brands fa-x-twitter', cls: 'c-xx', url: u };
+    return { id: 'x', name: 'Twitter', sub: 'Twitter / X Video', icon: 'fa-brands fa-twitter', url: u };
   }
-  return { id: 'unsupported', name: 'Unsupported', sub: host, icon: 'fa-solid fa-triangle-exclamation', cls: 'c-xx', url: u };
+  return { id: 'unsupported', name: 'Unsupported', sub: host, icon: 'fa-solid fa-triangle-exclamation', url: u };
 }
 
 /* ---------- APP STATE ---------- */
-let currentMode = 'video'; // 'video' | 'thumbnail'
+let currentMode = 'video';
 let isBatch = false;
 let queueAbort = null;
-let videoCardsState = []; // [{ id, url, data, selectedIdx, status, dlBtn, progFill, progLbl }]
-let currentThumbData = null;
-let selectedThumbIdx = 0;
+let videoCardsState = [];
 
 function setMode(mode, shouldScroll = false) {
   currentMode = mode === 'thumbnail' ? 'thumbnail' : 'video';
@@ -1217,10 +1252,14 @@ function setMode(mode, shouldScroll = false) {
   $('tabThumb').setAttribute('aria-selected', String(currentMode === 'thumbnail'));
   document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === currentMode));
 
-  $('videoSection').style.display = currentMode === 'video' ? 'block' : 'none';
-  $('thumbSection').style.display = currentMode === 'thumbnail' ? 'block' : 'none';
+  if (currentMode === 'video') {
+    $('thumbSection').style.display = 'none';
+    if ($('videoResults').children.length) $('videoSection').style.display = 'block';
+  } else {
+    $('videoSection').style.display = 'none';
+    if ($('thumbResults').children.length) $('thumbSection').style.display = 'block';
+  }
   $('batchToggle').style.display = currentMode === 'video' ? 'inline-flex' : 'none';
-
   if (currentMode === 'thumbnail' && isBatch) setBatch(false);
   updatePlaceholder();
   if (shouldScroll) {
@@ -1246,8 +1285,8 @@ function updatePlaceholder(platKey = null) {
     return;
   }
   $('urlInput').placeholder = currentMode === 'thumbnail'
-    ? 'Paste YouTube, Instagram, Facebook, Pinterest or image URL to get thumbnail...'
-    : 'Paste YouTube, Instagram, Facebook, Pinterest, Telegram, Snapchat, X or MP4 link...';
+    ? 'Paste YouTube, Instagram, Facebook, Pinterest or image URL...'
+    : 'Paste YouTube, Instagram, Facebook, Pinterest, Twitter or MP4 link...';
 }
 
 function updateDetectBadge() {
@@ -1302,32 +1341,41 @@ $('pasteBtn').addEventListener('click', async () => {
   }
 });
 
-$('clearBtn').addEventListener('click', () => {
+$('resetBtn').addEventListener('click', () => {
+  if (queueAbort) { queueAbort.abort(); queueAbort = null; }
   $('urlInput').value = '';
   $('batchInput').value = '';
+  $('videoResults').innerHTML = '';
+  $('thumbResults').innerHTML = '';
+  $('videoSection').style.display = 'none';
+  $('thumbSection').style.display = 'none';
+  $('downloadAllBtn').style.display = 'none';
+  $('cancelQueueBtn').style.display = 'none';
+  $('batchStatusBar').style.display = 'none';
+  videoCardsState = [];
+  document.querySelectorAll('.dl-text-link').forEach(b => b.classList.remove('active'));
+  updatePlaceholder();
   updateDetectBadge();
   (isBatch ? $('batchInput') : $('urlInput')).focus();
 });
 
-document.querySelectorAll('.plat-pill').forEach(btn => {
+document.querySelectorAll('.dl-text-link').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.plat-pill').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
+    document.querySelectorAll('.dl-text-link').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    setMode(btn.dataset.mode, true);
     updatePlaceholder(btn.dataset.plat);
-    if (!isBatch) $('urlInput').focus();
+    notify('info', `${btn.dataset.label} selected — paste a link and click Search.`);
   });
 });
 
-/* ---------- CLIENT-SIDE FALLBACK RESOLVERS (For standalone/offline hosting) ---------- */
+/* ---------- CLIENT-SIDE FALLBACK RESOLVERS ---------- */
 function verifyImageDims(url, timeoutMs = 5500) {
   return new Promise(resolve => {
     const img = new Image();
     img.referrerPolicy = 'no-referrer';
     const tid = setTimeout(() => { img.src = ''; resolve(null); }, timeoutMs);
-    img.onload = () => {
-      clearTimeout(tid);
-      resolve({ w: img.naturalWidth, h: img.naturalHeight });
-    };
+    img.onload = () => { clearTimeout(tid); resolve({ w: img.naturalWidth, h: img.naturalHeight }); };
     img.onerror = () => { clearTimeout(tid); resolve(null); };
     img.src = url;
   });
@@ -1339,7 +1387,6 @@ async function resolveYouTubeClientFallback(u, plat) {
   const watchUrl = `https://www.youtube.com/watch?v=${vid}`;
   const oembedPromise = fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`)
     .then(r => r.ok ? r.json() : null).catch(() => null);
-
   const specs = [
     { key: 'maxresdefault', label: 'Full HD', tier: 'Max Available' },
     { key: 'sddefault',     label: 'Standard', tier: 'SD' },
@@ -1351,33 +1398,20 @@ async function resolveYouTubeClientFallback(u, plat) {
     oembedPromise,
     Promise.all(specs.map(s => verifyImageDims(`https://i.ytimg.com/vi/${vid}/${s.key}.jpg`).then(d => ({ s, d }))))
   ]);
-
   const thumbnails = [];
   for (const { s, d } of dimsArr) {
     if (!d || !d.w || !d.h) continue;
-    // Filter out YouTube's fake 120x90 placeholder for missing maxresdefault / sddefault
     if ((s.key === 'maxresdefault' || s.key === 'sddefault') && d.w <= 120) continue;
     thumbnails.push({
-      label: `${s.label} (${d.w}×${d.h})`,
-      tier: s.tier,
-      width: d.w,
-      height: d.h,
-      format: 'JPG',
-      sizeBytes: null,
+      label: `${s.label} (${d.w}×${d.h})`, tier: s.tier, width: d.w, height: d.h, format: 'JPG', sizeBytes: null,
       url: `https://i.ytimg.com/vi/${vid}/${s.key}.jpg`
     });
   }
   return {
-    ok: true,
-    platform: plat,
-    mediaId: vid,
-    title: oembed?.title || `YouTube Video (${vid})`,
-    author: oembed?.author_name || 'YouTube',
-    duration: null,
-    thumbnail: thumbnails[0]?.url || oembed?.thumbnail_url || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
-    thumbnails,
-    formats: [],
-    videoAvailable: false,
+    ok: true, platform: plat, mediaId: vid,
+    title: oembed?.title || `YouTube Video (${vid})`, author: oembed?.author_name || 'YouTube',
+    duration: null, thumbnail: thumbnails[0]?.url || oembed?.thumbnail_url || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+    thumbnails, formats: [], videoAvailable: false,
     notice: 'Real verified YouTube thumbnails are ready to download. Direct YouTube video stream extraction requires an authorized backend API (COBALT_API_URL or MEDIA_API_URL). No fake download links are shown.'
   };
 }
@@ -1386,8 +1420,6 @@ async function resolveMediaUrl(rawUrl, signal) {
   const plat = detectPlatform(rawUrl);
   if (!plat) throw new Error('Invalid URL format. Please include http:// or https://.');
   if (plat.id === 'unsupported') throw new Error(`Platform "${plat.sub}" is not supported.`);
-
-  // First try the real backend API (/api/info)
   const apiUrl = `${API_BASE}/api/info?url=${encodeURIComponent(rawUrl)}`;
   try {
     const ac = new AbortController();
@@ -1395,12 +1427,8 @@ async function resolveMediaUrl(rawUrl, signal) {
     const onExtAbort = () => ac.abort();
     if (signal) signal.addEventListener('abort', onExtAbort, { once: true });
     let r;
-    try {
-      r = await fetch(apiUrl, { signal: ac.signal, headers: { 'Accept': 'application/json' } });
-    } finally {
-      clearTimeout(tid);
-      if (signal) signal.removeEventListener('abort', onExtAbort);
-    }
+    try { r = await fetch(apiUrl, { signal: ac.signal, headers: { 'Accept': 'application/json' } }); }
+    finally { clearTimeout(tid); if (signal) signal.removeEventListener('abort', onExtAbort); }
     const ctype = r.headers.get('content-type') || '';
     if (ctype.includes('application/json')) {
       const data = await r.json();
@@ -1409,13 +1437,8 @@ async function resolveMediaUrl(rawUrl, signal) {
     }
   } catch (err) {
     if (signal?.aborted) throw new Error('Cancelled.');
-    // If server explicitly returned a validation/API message, propagate it
-    if (err && err.message && !/failed to fetch|networkerror|abort|unexpected/i.test(err.message)) {
-      throw err;
-    }
+    if (err && err.message && !/failed to fetch|networkerror|abort|unexpected/i.test(err.message)) throw err;
   }
-
-  // Standalone client-side fallback when /api is not mounted (e.g. HopWeb / local file / InfinityFree)
   if (plat.id === 'youtube') return await resolveYouTubeClientFallback(plat.url, plat);
   if (plat.id === 'direct') {
     const fileName = decodeURIComponent(plat.url.pathname.split('/').filter(Boolean).pop() || 'video.mp4');
@@ -1438,15 +1461,11 @@ async function resolveMediaUrl(rawUrl, signal) {
   throw new Error(`${plat.name} requires the backend API (/api/info) with an authorized media resolver configured.`);
 }
 
-/* ---------- REAL STREAMING DOWNLOAD WITH PROGRESS ---------- */
+/* ---------- STREAMING DOWNLOAD WITH PROGRESS ---------- */
 function triggerAnchorDownload(href, filename) {
   const a = document.createElement('a');
-  a.href = href;
-  a.download = filename;
-  a.rel = 'noopener noreferrer';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href = href; a.download = filename; a.rel = 'noopener noreferrer';
+  document.body.appendChild(a); a.click(); a.remove();
 }
 
 async function downloadWithProgress(url, filename, onProgress) {
@@ -1480,7 +1499,6 @@ async function downloadWithProgress(url, filename, onProgress) {
     onProgress(100, `Saved ${formatBytes(blob.size)}`);
     return true;
   } catch {
-    // Honest fallback: open direct remote link for browser-managed download if CORS blocks fetch reading
     const a = document.createElement('a');
     a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
@@ -1491,7 +1509,7 @@ async function downloadWithProgress(url, filename, onProgress) {
 
 /* ---------- VIDEO CARD RENDERER ---------- */
 function createVideoCardSkeleton(url, plat) {
-  const card = el('article', { class: 'media-card' }, [
+  return el('article', { class: 'media-card' }, [
     el('div', { class: 'mc-preview' }, [
       el('div', { style: { textAlign: 'center', color: '#94a3b8' } }, [
         el('span', { class: 'spinner', style: { width: '26px', height: '26px', borderWidth: '3px', marginBottom: '8px' } }),
@@ -1504,20 +1522,12 @@ function createVideoCardSkeleton(url, plat) {
       el('div', { class: 'mc-meta', text: 'Contacting authorized resolver...' })
     ])
   ]);
-  return card;
 }
 
 function renderVideoCardResult(cardNode, data, origUrl) {
   cardNode.innerHTML = '';
-  const state = {
-    id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-    url: origUrl,
-    data,
-    selectedIdx: 0,
-    downloading: false
-  };
+  const state = { id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, url: origUrl, data, selectedIdx: 0, downloading: false };
   const firstDirectVideo = data.formats?.[0]?.source === 'direct' ? data.formats[0].url : null;
-
   const previewChildren = [];
   if (firstDirectVideo) {
     previewChildren.push(el('video', { src: firstDirectVideo, controls: true, preload: 'metadata', playsinline: true }));
@@ -1541,48 +1551,31 @@ function renderVideoCardResult(cardNode, data, origUrl) {
       data.formats?.length ? el('span', { text: `• ${data.formats.length} format(s)` }) : null
     ])
   );
-
   const progWrap = el('div', { class: 'prog-wrap', style: { display: 'none' } });
   const progFill = el('div', { class: 'prog-fill' });
   const progLbl = el('div', { class: 'prog-label' });
   progWrap.append(el('div', { class: 'prog-track' }, [progFill]), progLbl);
-
   const actions = el('div', { class: 'mc-actions' });
 
   if (Array.isArray(data.formats) && data.formats.length > 0) {
     const sel = el('select', { class: 'select', 'aria-label': 'Select video quality' },
-      data.formats.map((f, i) => {
-        const sizeTxt = f.sizeBytes ? ` — ${formatBytes(f.sizeBytes)}` : '';
-        return el('option', { value: i, text: `${f.quality} (${f.format || 'MP4'})${sizeTxt}` });
-      })
+      data.formats.map((f, i) => el('option', { value: i, text: `${f.quality} (${f.format || 'MP4'})${f.sizeBytes ? ' — ' + formatBytes(f.sizeBytes) : ''}` }))
     );
     sel.addEventListener('change', () => { state.selectedIdx = Number(sel.value) || 0; });
     body.append(sel);
-
-    const dlBtn = el('button', {
-      class: 'btn btn-primary btn-sm', type: 'button',
-      html: '<i class="fa-solid fa-download"></i> Download Video'
-    });
+    const dlBtn = el('button', { class: 'btn btn-primary btn-sm', type: 'button', html: '<i class="fa-solid fa-download"></i> Download Video' });
     const runDl = async () => {
       if (state.downloading) return;
       const fmt = data.formats[state.selectedIdx] || data.formats[0];
       if (!fmt || !fmt.url) return;
-      state.downloading = true;
-      dlBtn.disabled = true;
+      state.downloading = true; dlBtn.disabled = true;
       dlBtn.innerHTML = '<span class="spinner"></span> Downloading...';
-      progWrap.style.display = 'block';
-      progFill.style.width = '8%';
-      progLbl.textContent = 'Starting download...';
+      progWrap.style.display = 'block'; progFill.style.width = '8%'; progLbl.textContent = 'Starting download...';
       const ext = String(fmt.format || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
       const fname = `${safeName(data.title, 'video')}_${safeName(fmt.quality, 'hd')}.${ext}`;
-      const ok = await downloadWithProgress(fmt.url, fname, (pct, txt) => {
-        progFill.style.width = `${pct}%`;
-        progLbl.textContent = txt;
-      });
+      const ok = await downloadWithProgress(fmt.url, fname, (pct, txt) => { progFill.style.width = `${pct}%`; progLbl.textContent = txt; });
       notify(ok ? 'success' : 'info', ok ? `Downloaded ${fname}` : 'Opened media source in a new tab.');
-      dlBtn.disabled = false;
-      dlBtn.innerHTML = '<i class="fa-solid fa-download"></i> Download Video';
-      state.downloading = false;
+      dlBtn.disabled = false; dlBtn.innerHTML = '<i class="fa-solid fa-download"></i> Download Video'; state.downloading = false;
     };
     dlBtn.addEventListener('click', runDl);
     state.download = runDl;
@@ -1593,18 +1586,13 @@ function renderVideoCardResult(cardNode, data, origUrl) {
       el('div', { text: data.notice })
     ]));
   }
-
   if (Array.isArray(data.thumbnails) && data.thumbnails.length > 0) {
     actions.append(el('button', {
       class: 'btn btn-secondary btn-sm', type: 'button',
       html: '<i class="fa-solid fa-image"></i> Get Thumbnail',
-      onclick: () => {
-        renderThumbData(data);
-        setMode('thumbnail', true);
-      }
+      onclick: () => { renderThumbData(data); setMode('thumbnail', false); $('thumbSection').style.display = 'block'; }
     }));
   }
-
   body.append(progWrap, actions);
   cardNode.append(el('div', { class: 'mc-preview' }, previewChildren), body);
   return state;
@@ -1632,19 +1620,16 @@ function renderVideoCardError(cardNode, url, plat, errMsg, onRetry) {
   );
 }
 
-/* ---------- THUMBNAIL DOWNLOADER RENDERER ---------- */
+/* ---------- THUMBNAIL DOWNLOADER ---------- */
 async function convertAndDownloadImage(imgUrl, targetMime, filename, btnEl) {
   const prevHtml = btnEl.innerHTML;
-  btnEl.disabled = true;
-  btnEl.innerHTML = '<span class="spinner"></span> Saving...';
+  btnEl.disabled = true; btnEl.innerHTML = '<span class="spinner"></span> Saving...';
   const ext = targetMime === 'image/png' ? 'png' : 'jpg';
   const outName = `${safeName(filename, 'thumbnail')}.${ext}`;
   try {
-    // Use safe CORS image proxy when available so canvas conversion never taints
-    const proxyUrl = `${API_BASE}/api/proxy?url=${encodeURIComponent(imgUrl)}`;
     let blob;
     try {
-      const r = await fetch(proxyUrl);
+      const r = await fetch(`${API_BASE}/api/proxy?url=${encodeURIComponent(imgUrl)}`);
       if (!r.ok) throw new Error('Proxy unavailable');
       blob = await r.blob();
     } catch {
@@ -1652,7 +1637,6 @@ async function convertAndDownloadImage(imgUrl, targetMime, filename, btnEl) {
       if (!r2.ok) throw new Error('Image blocked by remote CORS policy.');
       blob = await r2.blob();
     }
-
     if (targetMime === 'original') {
       const origUrl = URL.createObjectURL(blob);
       const origExt = (blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
@@ -1661,52 +1645,40 @@ async function convertAndDownloadImage(imgUrl, targetMime, filename, btnEl) {
       notify('success', `Downloaded original (${formatBytes(blob.size)})`);
       return;
     }
-
-    // Real lossless/high-quality canvas conversion at EXACT original dimensions (never upscaled!)
     const bmp = typeof createImageBitmap === 'function' ? await createImageBitmap(blob) : await new Promise((res, rej) => {
-      const u = URL.createObjectURL(blob);
-      const i = new Image();
+      const u = URL.createObjectURL(blob); const i = new Image();
       i.onload = () => { URL.revokeObjectURL(u); res(i); };
       i.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Failed to decode image.')); };
       i.src = u;
     });
-    const w = bmp.width || bmp.naturalWidth;
-    const h = bmp.height || bmp.naturalHeight;
-    const can = document.createElement('canvas');
-    can.width = w; can.height = h;
+    const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+    const can = document.createElement('canvas'); can.width = w; can.height = h;
     const ctx = can.getContext('2d');
     if (targetMime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
     ctx.drawImage(bmp, 0, 0, w, h);
     if (bmp.close) bmp.close();
-
     const outBlob = await new Promise((res, rej) => can.toBlob(b => b ? res(b) : rej(new Error('Conversion failed')), targetMime, 0.94));
     can.width = 0; can.height = 0;
     const objUrl = URL.createObjectURL(outBlob);
     triggerAnchorDownload(objUrl, outName);
     setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
     notify('success', `Downloaded ${outName} (${w}×${h} • ${formatBytes(outBlob.size)})`);
-  } catch (err) {
-    // Direct fallback if remote host refuses CORS
-    const a = document.createElement('a');
-    a.href = imgUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  } catch {
+    const a = document.createElement('a'); a.href = imgUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
     document.body.appendChild(a); a.click(); a.remove();
-    notify('info', 'Opened original image in a new tab (remote server restricted direct conversion).');
+    notify('info', 'Opened original image in a new tab.');
   } finally {
-    btnEl.disabled = false;
-    btnEl.innerHTML = prevHtml;
+    btnEl.disabled = false; btnEl.innerHTML = prevHtml;
   }
 }
 
 function renderThumbData(data) {
-  currentThumbData = data;
-  selectedThumbIdx = 0;
+  let selectedIdx = 0;
   const wrap = $('thumbResults');
   wrap.innerHTML = '';
-
   const list = Array.isArray(data.thumbnails) && data.thumbnails.length
     ? data.thumbnails
     : (data.thumbnail ? [{ label: 'Available Cover', tier: 'Original', width: null, height: null, format: 'JPG', sizeBytes: null, url: data.thumbnail }] : []);
-
   if (!list.length) {
     wrap.append(el('div', { class: 'panel' }, [
       el('div', { class: 'callout callout-warn', style: { marginTop: '0' } }, [
@@ -1716,51 +1688,41 @@ function renderThumbData(data) {
     ]));
     return;
   }
-
   const previewImg = el('img', { src: list[0].url, alt: data.title || 'Thumbnail preview', decoding: 'async', referrerpolicy: 'no-referrer' });
   const metaTxt = el('div', { class: 'mc-meta', style: { marginTop: '10px' } });
   const updatePreviewMeta = () => {
-    const t = list[selectedThumbIdx];
+    const t = list[selectedIdx];
     previewImg.src = t.url;
-    const dims = t.width && t.height ? `${t.width}×${t.height} px` : 'Original size';
-    const sz = t.sizeBytes ? ` • ${formatBytes(t.sizeBytes)}` : '';
-    metaTxt.textContent = `${dims} • ${t.format || 'JPG'}${sz}`;
+    metaTxt.textContent = `${t.width && t.height ? t.width + '×' + t.height + ' px' : 'Original size'} • ${t.format || 'JPG'}${t.sizeBytes ? ' • ' + formatBytes(t.sizeBytes) : ''}`;
   };
   updatePreviewMeta();
-
   const resList = el('div', { class: 'res-list' });
-  const resBtns = list.map((t, idx) => {
-    const b = el('button', {
-      type: 'button',
-      class: `res-item ${idx === 0 ? 'active' : ''}`,
-      'aria-pressed': idx === 0 ? 'true' : 'false',
-      onclick: () => {
-        selectedThumbIdx = idx;
-        resBtns.forEach((x, j) => { x.classList.toggle('active', j === idx); x.setAttribute('aria-pressed', String(j === idx)); });
-        updatePreviewMeta();
-      }
-    }, [
-      el('div', { class: 'ri-left' }, [
-        el('strong', { text: t.label || `Variant ${idx + 1}` }),
-        el('span', { text: `${t.format || 'JPG'}${t.sizeBytes ? ' • ' + formatBytes(t.sizeBytes) : ''}` })
-      ]),
-      el('span', { class: 'ri-badge', text: t.tier || 'Real' })
-    ]);
-    return b;
-  });
+  const resBtns = list.map((t, idx) => el('button', {
+    type: 'button', class: `res-item ${idx === 0 ? 'active' : ''}`, 'aria-pressed': idx === 0 ? 'true' : 'false',
+    onclick: () => {
+      selectedIdx = idx;
+      resBtns.forEach((x, j) => { x.classList.toggle('active', j === idx); x.setAttribute('aria-pressed', String(j === idx)); });
+      updatePreviewMeta();
+    }
+  }, [
+    el('div', { class: 'ri-left' }, [
+      el('strong', { text: t.label || `Variant ${idx + 1}` }),
+      el('span', { text: `${t.format || 'JPG'}${t.sizeBytes ? ' • ' + formatBytes(t.sizeBytes) : ''}` })
+    ]),
+    el('span', { class: 'ri-badge', text: t.tier || 'Real' })
+  ]));
   resBtns.forEach(b => resList.append(b));
 
   const btnJpg = el('button', { class: 'btn btn-primary btn-sm', type: 'button', html: '<i class="fa-solid fa-download"></i> Download JPG' });
   const btnPng = el('button', { class: 'btn btn-secondary btn-sm', type: 'button', html: '<i class="fa-solid fa-file-image"></i> Download PNG' });
   const btnOrig = el('button', { class: 'btn btn-success btn-sm', type: 'button', html: '<i class="fa-solid fa-arrow-down"></i> Original' });
-
   const getFileBase = () => {
-    const t = list[selectedThumbIdx];
+    const t = list[selectedIdx];
     return `${safeName(data.title, 'thumbnail')}_${t.width ? t.width + 'x' + t.height : 'orig'}`;
   };
-  btnJpg.addEventListener('click', () => convertAndDownloadImage(list[selectedThumbIdx].url, 'image/jpeg', getFileBase(), btnJpg));
-  btnPng.addEventListener('click', () => convertAndDownloadImage(list[selectedThumbIdx].url, 'image/png', getFileBase(), btnPng));
-  btnOrig.addEventListener('click', () => convertAndDownloadImage(list[selectedThumbIdx].url, 'original', getFileBase(), btnOrig));
+  btnJpg.addEventListener('click', () => convertAndDownloadImage(list[selectedIdx].url, 'image/jpeg', getFileBase(), btnJpg));
+  btnPng.addEventListener('click', () => convertAndDownloadImage(list[selectedIdx].url, 'image/png', getFileBase(), btnPng));
+  btnOrig.addEventListener('click', () => convertAndDownloadImage(list[selectedIdx].url, 'original', getFileBase(), btnOrig));
 
   wrap.append(el('div', { class: 'panel thumb-layout' }, [
     el('div', {}, [
@@ -1792,9 +1754,11 @@ async function runSearch(e) {
     if (!p) { notify('error', 'Please paste a valid http/https URL.'); return; }
     if (p.id === 'unsupported') { notify('error', `Platform "${p.sub}" is not supported.`); return; }
 
+    $('videoSection').style.display = 'none';
+    $('thumbSection').style.display = 'block';
     $('searchBtn').disabled = true;
     $('searchBtn').innerHTML = '<span class="spinner"></span> <span>Fetching...</span>';
-    $('thumbResults').innerHTML = '<div class="panel empty-state"><span class="spinner" style="width:28px;height:28px;border-width:3px;border-color:rgba(96,165,250,.3);border-top-color:#3b82f6;margin-bottom:10px"></span><p>Checking real available thumbnail resolutions...</p></div>';
+    $('thumbResults').innerHTML = '<div class="panel" style="text-align:center;padding:28px"><span class="spinner" style="width:28px;height:28px;border-width:3px;border-color:rgba(96,165,250,.3);border-top-color:#3b82f6;margin-bottom:10px"></span><p style="margin:0;color:var(--text-muted)">Checking real available thumbnail resolutions...</p></div>';
     try {
       const data = await resolveMediaUrl(raw);
       renderThumbData(data);
@@ -1815,19 +1779,13 @@ async function runSearch(e) {
     return;
   }
 
-  // VIDEO MODE (Single OR Batch)
   const urls = isBatch
     ? $('batchInput').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, MAX_BATCH)
     : [$('urlInput').value.trim()].filter(Boolean);
+  if (!urls.length) { notify('warning', 'Please paste a supported media URL first.'); return; }
 
-  if (!urls.length) {
-    notify('warning', 'Please paste a supported media URL first.');
-    return;
-  }
-  if (isBatch && $('batchInput').value.split(/\r?\n/).filter(s => s.trim()).length > MAX_BATCH) {
-    notify('warning', `Processing first ${MAX_BATCH} URLs per batch to keep performance smooth.`);
-  }
-
+  $('thumbSection').style.display = 'none';
+  $('videoSection').style.display = 'block';
   const grid = el('div', { class: 'results-grid' });
   $('videoResults').innerHTML = '';
   $('videoResults').append(grid);
@@ -1854,7 +1812,7 @@ async function runSearch(e) {
     const plat = detectPlatform(url);
     const card = createVideoCardSkeleton(url, plat);
     grid.append(card);
-    const execute = async () => {
+    return async () => {
       try {
         const data = await resolveMediaUrl(url, signal);
         const st = renderVideoCardResult(card, data, url);
@@ -1862,30 +1820,19 @@ async function runSearch(e) {
         succeeded++;
       } catch (err) {
         if (signal.aborted) {
-          renderVideoCardError(card, url, plat, 'Queue cancelled before completing.', execute);
+          renderVideoCardError(card, url, plat, 'Queue cancelled before completing.', () => { card.remove(); runSingleRetry(url, plat, grid); });
           return;
         }
         failed++;
-        renderVideoCardError(card, url, plat, err.message, () => {
-          card.remove();
-          runSingleRetry(url, plat, grid);
-        });
+        renderVideoCardError(card, url, plat, err.message, () => { card.remove(); runSingleRetry(url, plat, grid); });
       } finally {
-        done++;
-        updateStats();
+        done++; updateStats();
       }
     };
-    return execute;
   });
 
-  // Controlled concurrency queue (max 2 active requests at once)
   let nextIdx = 0;
-  const worker = async () => {
-    while (nextIdx < tasks.length && !signal.aborted) {
-      const fn = tasks[nextIdx++];
-      await fn();
-    }
-  };
+  const worker = async () => { while (nextIdx < tasks.length && !signal.aborted) await tasks[nextIdx++](); };
   await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT, tasks.length) }, worker));
 
   queueAbort = null;
@@ -1907,88 +1854,21 @@ async function runSingleRetry(url, plat, grid) {
     $('downloadAllBtn').style.display = readyCount > 1 ? 'inline-flex' : 'none';
     $('downloadAllBtn').innerHTML = `<i class="fa-solid fa-download"></i> Download All (${readyCount})`;
   } catch (err) {
-    renderVideoCardError(card, url, plat, err.message, () => runSingleRetry(url, plat, grid));
+    renderVideoCardError(card, url, plat, err.message, () => { card.remove(); runSingleRetry(url, plat, grid); });
   }
 }
 
 $('searchForm').addEventListener('submit', runSearch);
-$('cancelQueueBtn').addEventListener('click', () => {
-  if (queueAbort) { queueAbort.abort(); notify('info', 'Cancelling pending queue items...'); }
-});
+$('cancelQueueBtn').addEventListener('click', () => { if (queueAbort) { queueAbort.abort(); notify('info', 'Cancelling pending queue items...'); } });
 $('downloadAllBtn').addEventListener('click', async () => {
   const ready = videoCardsState.filter(s => typeof s.download === 'function');
   if (!ready.length) return;
   $('downloadAllBtn').disabled = true;
-  for (const item of ready) {
-    await item.download();
-    await new Promise(r => setTimeout(r, 250));
-  }
+  for (const item of ready) { await item.download(); await new Promise(r => setTimeout(r, 250)); }
   $('downloadAllBtn').disabled = false;
 });
 
-/* ---------- PLATFORM-SPECIFIC TOOL LABELS (ALL ROUTE THROUGH THE 2 CORE ENGINES) ---------- */
-const PLATFORM_GROUPS = [
-  { key: 'youtube', name: 'YouTube', icon: 'fa-brands fa-youtube', cls: 'c-yt', items: [
-    { label: 'YouTube Video Downloader', mode: 'video' },
-    { label: 'YouTube Shorts Downloader', mode: 'video' },
-    { label: 'YouTube Thumbnail Downloader', mode: 'thumbnail' }
-  ]},
-  { key: 'instagram', name: 'Instagram', icon: 'fa-brands fa-instagram', cls: 'c-ig', items: [
-    { label: 'Instagram Reels Downloader', mode: 'video' },
-    { label: 'Instagram Video Downloader', mode: 'video' },
-    { label: 'Instagram Post Downloader', mode: 'video' },
-    { label: 'Instagram Story Downloader', mode: 'video', note: 'Auth' },
-    { label: 'Instagram Cover Downloader', mode: 'thumbnail' }
-  ]},
-  { key: 'facebook', name: 'Facebook', icon: 'fa-brands fa-facebook', cls: 'c-fb', items: [
-    { label: 'Facebook Video Downloader', mode: 'video' },
-    { label: 'Facebook Reels Downloader', mode: 'video' },
-    { label: 'Facebook Post Downloader', mode: 'video' },
-    { label: 'Facebook Cover Downloader', mode: 'thumbnail' }
-  ]},
-  { key: 'pinterest', name: 'Pinterest', icon: 'fa-brands fa-pinterest', cls: 'c-pi', items: [
-    { label: 'Pinterest Video Downloader', mode: 'video' },
-    { label: 'Pinterest Image Downloader', mode: 'thumbnail' }
-  ]},
-  { key: 'telegram', name: 'Telegram', icon: 'fa-brands fa-telegram', cls: 'c-tg', items: [
-    { label: 'Telegram Video Downloader', mode: 'video' },
-    { label: 'Telegram Media Downloader', mode: 'video' }
-  ]},
-  { key: 'snapchat', name: 'Snapchat', icon: 'fa-brands fa-snapchat', cls: 'c-sc', items: [
-    { label: 'Snapchat Spotlight Downloader', mode: 'video' }
-  ]},
-  { key: 'x', name: 'X (Twitter)', icon: 'fa-brands fa-x-twitter', cls: 'c-xx', items: [
-    { label: 'X Video Downloader', mode: 'video' }
-  ]}
-];
-
-const labelsGrid = $('platformLabelsGrid');
-const frag = document.createDocumentFragment();
-PLATFORM_GROUPS.forEach(g => {
-  frag.append(el('div', { class: 'pg-card' }, [
-    el('div', { class: 'pg-head' }, [
-      el('span', { class: `pg-orb ${g.cls}`, html: `<i class="${g.icon}"></i>` }),
-      el('h3', { text: g.name })
-    ]),
-    el('div', { class: 'pg-links' }, g.items.map(it =>
-      el('button', {
-        class: 'pg-link', type: 'button',
-        onclick: () => {
-          setMode(it.mode, true);
-          document.querySelectorAll('.plat-pill').forEach(b => b.classList.toggle('selected', b.dataset.plat === g.key));
-          updatePlaceholder(g.key);
-          notify('info', `${it.label} ready — paste a supported ${g.name} link.`);
-        }
-      }, [
-        el('span', { text: it.label }),
-        el('small', { text: it.note || (it.mode === 'thumbnail' ? 'Cover' : 'Video') })
-      ])
-    ))
-  ]));
-});
-labelsGrid.append(frag);
-
-$('yr').textContent = String(new Date().getFullYear());
+$('footerCopy').textContent = `© ${new Date().getFullYear()} ALL TOOLS. All Rights Reserved.`;
 </script>
 </body>
 </html>
